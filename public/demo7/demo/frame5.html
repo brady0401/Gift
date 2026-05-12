@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>相框5 預覽 — demo</title>
+    <link rel="stylesheet" href="frame5.css" />
+    <link rel="stylesheet" href="embed.css" />
+  </head>
+  <body>
+    <script>
+      try {
+        if (/[?&]embed=1(?:&|$)/.test(location.search)) document.documentElement.classList.add("booth-embed");
+      } catch (_) {}
+    </script>
+    <div class="page">
+      <p class="page-hint">
+        相框5：左欄 3 格 + 右欄 2 格（共五格），中間白縫、外框與格線為黑、底端厚黑欄。
+      </p>
+      <p class="demo-nav">
+        <a href="index.html">相框1</a> | <a href="frame2.html">相框2</a> |
+        <a href="frame3.html">相框3</a> | <a href="frame4.html">相框4</a> |
+        <strong>相框5</strong> | <a href="frame6.html">相框6</a>
+      </p>
+
+      <article class="frame5" aria-label="相框5：左三右二共五格">
+        <div class="frame5__outer">
+          <div class="frame5__body">
+            <div class="frame5__col frame5__col--left" aria-label="左欄三格">
+              <div class="frame5__well">
+                <div class="frame5__ph">左 上<br /><small>&lt;img&gt;</small></div>
+              </div>
+              <div class="frame5__well">
+                <div class="frame5__ph">左 中<br /><small>&lt;img&gt;</small></div>
+              </div>
+              <div class="frame5__well">
+                <div class="frame5__ph">左 下<br /><small>&lt;img&gt;</small></div>
+              </div>
+            </div>
+            <div class="frame5__col frame5__col--right" aria-label="右欄兩格">
+              <div class="frame5__well">
+                <div class="frame5__ph">右 上<br /><small>&lt;img&gt;</small></div>
+              </div>
+              <div class="frame5__well">
+                <div class="frame5__ph">右 下<br /><small>&lt;img&gt;</small></div>
+              </div>
+            </div>
+          </div>
+          <footer class="frame5__footer" aria-hidden="true"></footer>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>

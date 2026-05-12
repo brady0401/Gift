@@ -1,0 +1,183 @@
+/* 相框1：底片／拍立得黑框 + 中央方洞（對齊你提供的視覺稿） */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #c8c8c8;
+}
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.page-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #333;
+  text-align: center;
+  max-width: 28rem;
+  line-height: 1.45;
+}
+
+.demo-nav {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #444;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.demo-nav a {
+  color: #0b57d0;
+  margin: 0 0.35rem;
+}
+
+/* 外層：維持正方形，較大預覽 */
+.film-frame {
+  width: min(96vmin, 700px);
+  aspect-ratio: 1 / 1;
+  max-height: 96dvh;
+}
+
+.film-frame__outer {
+  width: 100%;
+  height: 100%;
+  background: #0a0a0a;
+  color: #fafafa;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(0.45rem, 1.45vmin, 0.68rem);
+  gap: clamp(0.42rem, 1.2vmin, 0.58rem);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.film-strip {
+  flex: 0 0 auto;
+  position: relative;
+  font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.film-strip--top {
+  padding-top: 0.15rem;
+}
+
+.film-strip__credit {
+  display: block;
+  font-size: clamp(0.45rem, 1.3vmin, 0.62rem);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.88;
+  margin: 0 0 0.2rem 0.05rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.film-strip__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-size: clamp(0.58rem, 1.9vmin, 0.85rem);
+  font-weight: 600;
+  padding-inline: 0.15rem;
+}
+
+.film-strip__label {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.film-strip__row--top .film-strip__label:first-child {
+  text-align: left;
+}
+
+.film-strip__row--top .film-strip__label:last-child {
+  text-align: right;
+}
+
+.film-strip__row--bottom .film-strip__label:nth-child(2) {
+  text-align: center;
+}
+
+.film-strip__row--bottom .film-strip__label:last-child {
+  text-align: right;
+}
+
+.film-strip__mark {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.film-strip__row--bottom .film-strip__mark {
+  text-align: left;
+}
+
+.tri {
+  font-size: 0.75em;
+  margin-right: 0.12em;
+  vertical-align: 0.05em;
+}
+
+.film-strip--bottom {
+  padding-bottom: 0.1rem;
+}
+
+.film-strip__corner-tri {
+  position: absolute;
+  right: 0.15rem;
+  bottom: 0;
+  font-size: clamp(0.52rem, 1.55vmin, 0.72rem);
+  opacity: 0.95;
+}
+
+/* 中央洞口：白底、微圓角 */
+.film-frame__photo-well {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #ffffff;
+  border-radius: clamp(3px, 0.6vmin, 6px);
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  overflow: hidden;
+}
+
+.film-frame__photo-placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: #9a9a9a;
+  font-size: clamp(0.88rem, 2.55vmin, 1.1rem);
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.film-frame__photo-placeholder small {
+  font-size: 0.68em;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}

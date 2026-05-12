@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <title>信件 demo</title>
+    <style>
+      /**
+       * 辰宇落雁體：透過 emfont 子集服務載入（OFL，官方見 Chenyu-otf/chenyuluoyan_thin）
+       */
+      @import url("https://font.emtech.cc/css/ChenYuLuoYan");
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 5rem;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      html {
+        min-height: 100%;
+      }
+      body {
+        min-height: 100%;
+        position: relative;
+        display: grid;
+        place-items: center;
+        align-content: center;
+        background: #000;
+        color: #fff;
+        font-family: system-ui, "Segoe UI", sans-serif;
+        font-size: clamp(1.1rem, 2.8vw, 1.65rem);
+      }
+
+      /** 信件很長時若仍用垂直置中，上半段會跑出視窗外且 scrollTop 無法往上捲──改為由上往下排 */
+      body.letter-unlocked {
+        place-items: start center;
+        align-content: start;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .home-link {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        z-index: 30;
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, 0.55);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-decoration: none;
+      }
+
+      .home-link:hover {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.75);
+      }
+
+      .home-link:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+
+      .letter-main {
+        width: 100%;
+        min-height: min(100%, max-content);
+        place-items: start center;
+        padding: max(5rem, calc(env(safe-area-inset-top, 0px) + 3.75rem))
+          max(0px, env(safe-area-inset-right, 0px))
+          2.75rem
+          max(0px, env(safe-area-inset-left, 0px));
+      }
+
+      /** 信紙橫向佔滿視窗（僅留出 safe-area）；閱讀留白改由 .letter-frame-margin 內距負責 */
+      .letter-scroll {
+        width: 100%;
+        max-width: none;
+      }
+
+      .letter-frame {
+        font-family:
+          "ChenYuLuoYan",
+          "PingFang TC",
+          "Microsoft JhengHei",
+          serif;
+        font-weight: 100;
+        font-synthesis: none;
+        width: 100%;
+        border-radius: 0;
+        background: linear-gradient(
+          180deg,
+          #fdfbf7 0%,
+          #f7f3eb 52%,
+          #f4efe6 100%
+        );
+        color: #1c1c1c;
+        border-radius: 4px;
+        border: 1px solid rgba(28, 28, 28, 0.12);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.85) inset,
+          0 18px 40px rgba(0, 0, 0, 0.45),
+          0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .letter-frame-margin {
+        border-left: 2px solid rgba(200, 72, 52, 0.22);
+        margin: 0;
+        padding: 2rem clamp(1rem, 4vw, 2.75rem) 2rem clamp(2rem, 6vw, 3.75rem);
+      }
+
+      @media (max-width: 520px) {
+        .letter-frame-margin {
+          padding: 1.75rem clamp(0.85rem, 4vw, 1.35rem) 1.85rem clamp(1.35rem, 5vw, 2rem);
+        }
+      }
+
+      .letter-body {
+        font-family: inherit;
+        font-weight: inherit;
+        font-size: clamp(1.14rem, 2.35vw + 0.9rem, 1.42rem);
+        line-height: 1.92;
+        text-align: justify;
+        text-justify: inter-ideographic;
+      }
+
+      .letter-body > p {
+        margin: 0;
+      }
+
+      .letter-body > p + p {
+        margin-top: 1.05em;
+      }
+
+      .letter-hint {
+        color: rgba(28, 28, 28, 0.42);
+        font-style: italic;
+      }
+
+      .letter-accent {
+        margin: 1.65em 0 1em;
+        text-align: center;
+        font-size: clamp(1.32rem, 4.2vw + 0.85rem, 1.72rem);
+        font-weight: 100;
+        letter-spacing: 0.22em;
+      }
+
+      .letter-signoff {
+        margin-top: 2.4em;
+        padding-top: 1.25em;
+        border-top: 1px solid rgba(28, 28, 28, 0.1);
+        text-align: right;
+        font-size: 1.02em;
+        line-height: 1.65;
+        color: rgba(28, 28, 28, 0.5);
+      }
+
+      .letter-gate {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        padding: 1.25rem;
+        background: #000;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .letter-gate[hidden],
+      body.letter-unlocked .letter-gate {
+        display: none;
+      }
+
+      body.letter-unlocked .letter-main {
+        display: grid;
+      }
+
+      .letter-main[hidden],
+      body:not(.letter-unlocked) .letter-main {
+        display: none;
+      }
+
+      .letter-gate-title {
+        margin: 0;
+        font-size: clamp(1.05rem, 3vw, 1.25rem);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+
+      .letter-gate-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .letter-gate-input {
+        width: 9rem;
+        padding: 0.55rem 0.65rem;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        font-size: 1rem;
+        letter-spacing: 0.22em;
+        text-align: center;
+      }
+
+      .letter-gate-input::placeholder {
+        color: rgba(255, 255, 255, 0.35);
+      }
+
+      .letter-gate-submit {
+        padding: 0.55rem 1.25rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        font-size: 0.92rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+      }
+
+      .letter-gate-submit:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .letter-gate-submit:focus-visible,
+      .letter-gate-input:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+
+      .letter-gate-err {
+        margin: 0;
+        font-size: 0.92rem;
+        color: #ff8a80;
+      }
+
+      .letter-gate-err[hidden] {
+        display: none;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="home-link" href="./index.html#room-home" aria-label="返回首頁房間（第三章）">HOME</a>
+
+    <div
+      class="letter-gate"
+      id="letter-gate"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="letter-gate-title"
+    >
+      <h1 class="letter-gate-title" id="letter-gate-title">信件</h1>
+      <p style="margin: 0; font-size: 0.94rem; opacity: 0.78">你的生日</p>
+      <form class="letter-gate-form" id="letter-gate-form" autocomplete="off">
+        <label class="visually-hidden" for="letter-pw">密碼</label>
+        <input
+          class="letter-gate-input"
+          id="letter-pw"
+          type="password"
+          name="letter-password"
+          maxlength="24"
+          inputmode="numeric"
+          placeholder="••••"
+          spellcheck="false"
+          aria-describedby="letter-gate-err"
+          autofocus
+        />
+        <button type="submit" class="letter-gate-submit">確認</button>
+      </form>
+      <p class="letter-gate-err" id="letter-gate-err" role="alert" hidden>密碼錯誤，請再試一次。</p>
+    </div>
+
+    <main class="letter-main" id="letter-main" hidden aria-hidden="true">
+      <article class="letter-scroll" aria-label="信件內容">
+        <div class="letter-frame">
+          <div class="letter-frame-margin">
+            <div class="letter-body">
+              <p>
+                結果到最後我還是沒辦法準時給你。好啦，先恭喜你
+                <span lang="en-US">18</span>
+                歲了啊！！！生日快樂。
+              </p>
+              <p>
+                因為我想說我也不知道該怎麼給你什麼，給你買禮物嗎？還是祝福你？但老實講我覺得我不太想跟別人一樣，所以我在一個月前我就開始思考我要做什麼給你，所以我花了一個月的時間學習新的語言還有找資料。我做了很多 demo
+                然後失敗了很多次，這個網站是我做過最好的一個。我花了很多時間找資料，老實講我美感真的真的很差，我已經盡力把所有美觀的東做到最好給你，可能你還是覺得靠杯怎麼那麼醜，但我真的盡力去完成了⋯⋯不要偷罵我怎麼做成這樣給你。拍立得那個我花了非常非常多的時間去完成，從假日六、七到禮拜一、禮拜二我都一直在做，我昨天通宵在處理這個東西⋯⋯因為真的很難很難很難，如果你可以玩看看的話，我會蠻開心！
+              </p>
+              <p>
+                也恭喜你考完統測了啊～看你最近過得很開心我就放心，統測前你壓力大到不行，每天感覺都好猶豫又好累；老實講我也想陪你聊天放鬆心情，但總覺得我會一直吵到你。明天就是成績放榜了吧，心情放鬆點，你一定可以考到你心目中最理想的分數！！如果沒有的話也別灰心好嗎？
+                你也可以用技優或推甄上到你理想的學校。雖然很麻煩的是要一直做資料，每個學校要的資料又不一樣，到了暑假還要去學校面試，有些面試還是要考試，比較麻煩一點點；但是還是要嘗試看看，也許能上到這間學校也說不定。
+              </p>
+              <p>
+                <span lang="en-US">18</span>
+                歲了啊你，可以正大光明的喝酒；你也變成一個半個大人了。這個網站一直都會在，我也不會下架，所以你想玩的時候都可以玩，想拍照的時候也可以用。雖然一堆拍照的程式，而且
+                <span lang="en-US">IG</span>
+                也有一大堆特效可以用，我做的這個可能真的比不上他們⋯⋯未來我還會在改啦，改可用很多風格的拍立得。
+              </p>
+              <p style="margin-bottom: 0.35em; text-align: center">到最後我還是要再一次跟妳說</p>
+              <p class="letter-accent">生日快樂</p>
+              <p>
+                這個禮物是我做過最花很多時間跟精力；到目前為止我已經累到一個往生，每天都三、四點睡，甚至沒有睡，想在你生日前完成，結果到最後還是失敗了⋯⋯
+              </p>
+              <p>
+                也希望你可以開開心心的過每一天，不會有太多的事情讓你愁眉苦臉。在台北上大學要加油！（我已經認定你可以上到北部的大學娃哈哈哈）好啦，最後的最後，如果你能找到心愛的人那就去追，不要放棄任何機會，還要看一下三觀跟態度，不然真的會相處得很難過。
+                老實講我還是很想你，我根本忘不掉我真心喜歡又很愛的人⋯⋯但是如果你在對的時間遇到真心覺得那是你的心上人，那就去追，我也會祝福你，你過得開心又幸福就好。
+              </p>
+              <p>我可能真的像你說的一樣，在錯的時間遇到對的人。</p>
+              <p>還是祝你生日快樂啦。</p>
+              <footer class="letter-signoff">
+                ——　<br />
+                <time datetime="2026-05-13T03:33">2026／05／13　03：33</time>
+              </footer>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <script type="module" src="./src/letter.js"></script>
+  </body>
+</html>

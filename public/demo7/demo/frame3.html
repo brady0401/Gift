@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>相框3 預覽 — demo</title>
+    <link rel="stylesheet" href="frame3.css" />
+    <link rel="stylesheet" href="embed.css" />
+  </head>
+  <body>
+    <script>
+      try {
+        if (/[?&]embed=1(?:&|$)/.test(location.search)) document.documentElement.classList.add("booth-embed");
+      } catch (_) {}
+    </script>
+    <div class="page">
+      <p class="page-hint">相框3：上橫幅一格 + 下並排兩格（對齊 denophoto／相框3／3photo.jpg）</p>
+      <p class="demo-nav">
+        <a href="index.html">相框1</a> | <a href="frame2.html">相框2</a> |
+        <strong>相框3</strong> | <a href="frame4.html">相框4</a> |
+        <a href="frame5.html">相框5</a> | <a href="frame6.html">相框6</a>
+      </p>
+
+      <article class="frame3" aria-label="相框3：三格底片">
+        <div class="frame3__outer">
+          <header class="frame3__head">
+            <span class="frame3__brand">STORY OF FILM PRO 01</span>
+            <span class="frame3__mark">◀▶ 45</span>
+          </header>
+
+          <div class="frame3__topWell">
+            <div class="frame3__ph">上排橫幅相片區<br /><small>可放 &lt;img&gt;</small></div>
+          </div>
+
+          <div class="frame3__pair">
+            <div class="frame3__well">
+              <div class="frame3__ph">左下<br /><small>&lt;img&gt;</small></div>
+            </div>
+            <div class="frame3__well">
+              <div class="frame3__ph">右下<br /><small>&lt;img&gt;</small></div>
+            </div>
+          </div>
+
+          <footer class="frame3__foot">
+            <span class="frame3__mark">◀▶ 45</span>
+            <span class="frame3__brand">STORY OF FILM PRO 01</span>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>

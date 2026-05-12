@@ -1,0 +1,191 @@
+/* 相框3：上橫幅 + 下雙格（對齊 denophoto/相框3/3photo.jpg 版型） */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #c8c8c8;
+}
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.page-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #333;
+  text-align: center;
+  max-width: 30rem;
+  line-height: 1.45;
+}
+
+.demo-nav {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #444;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.demo-nav a {
+  color: #0b57d0;
+  margin: 0 0.3rem;
+  white-space: nowrap;
+}
+
+/* 與 denophoto/相框3/3photo.jpg 一致：736×736 */
+.frame3 {
+  width: min(88vmin, 560px);
+  aspect-ratio: 1 / 1;
+  max-height: 96dvh;
+}
+
+.frame3__outer {
+  width: 100%;
+  height: 100%;
+  background: #0c0c0c;
+  color: #ececec;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(0.38rem, 1.2vmin, 0.58rem);
+  gap: clamp(0.35rem, 1.05vmin, 0.5rem);
+  border-radius: 2px;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  position: relative;
+  font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* 輕微老底片雜點 */
+.frame3__outer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+.frame3__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: clamp(0.5rem, 1.6vmin, 0.74rem);
+  font-weight: 600;
+  padding-inline: 0.12rem;
+  position: relative;
+  z-index: 1;
+}
+
+.frame3__brand {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.frame3__mark {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 0.95em;
+}
+
+.frame3__topWell {
+  flex: 0 0 44%;
+  min-height: 0;
+  background: #fff;
+  border-radius: 2px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.frame3__pair {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  gap: clamp(0.35rem, 1.05vmin, 0.52rem);
+  position: relative;
+  z-index: 1;
+}
+
+.frame3__pair .frame3__well {
+  flex: 1 1 50%;
+}
+
+.frame3__well {
+  background: #fff;
+  border-radius: 2px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.frame3__ph {
+  color: #9a9a9a;
+  font-size: clamp(0.7rem, 1.95vmin, 0.92rem);
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-align: center;
+  padding: 0.48rem;
+  line-height: 1.35;
+}
+
+.frame3__topWell:has(> img),
+.frame3__well:has(> img) {
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.frame3__topWell > img,
+.frame3__well > img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.frame3__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  font-size: clamp(0.48rem, 1.5vmin, 0.68rem);
+  font-weight: 600;
+  padding-inline: 0.12rem;
+  position: relative;
+  z-index: 1;
+}
+
+.frame3__foot .frame3__brand {
+  text-align: right;
+}

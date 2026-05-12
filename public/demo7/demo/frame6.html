@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>相框6 預覽 — demo</title>
+    <link rel="stylesheet" href="frame6.css" />
+    <link rel="stylesheet" href="embed.css" />
+  </head>
+  <body>
+    <script>
+      try {
+        if (/[?&]embed=1(?:&|$)/.test(location.search)) document.documentElement.classList.add("booth-embed");
+      } catch (_) {}
+    </script>
+    <div class="page">
+      <p class="page-hint">
+        相框6（依你換過的 <strong>6photo.jpg</strong>）：黑底接觸印樣、<strong>2×3</strong> 共六個白方洞，上下為
+        <strong>KODAK TMY 5053</strong> 片邊字，每格下方為片格編號示意。
+      </p>
+      <p class="demo-nav">
+        <a href="index.html">相框1</a> | <a href="frame2.html">相框2</a> |
+        <a href="frame3.html">相框3</a> | <a href="frame4.html">相框4</a> |
+        <a href="frame5.html">相框5</a> | <strong>相框6</strong>
+      </p>
+
+      <article class="frame6" aria-label="相框6：KODAK 底片六格">
+        <div class="frame6__outer">
+          <div class="frame6__film">
+            <div class="frame6__edge frame6__edge--top">
+              <span class="frame6__code">5053</span>
+              <span class="frame6__brand">KODAK TMY 5053</span>
+              <span class="frame6__brand">KODAK TMY 5053</span>
+            </div>
+
+            <div class="frame6__grid">
+              <div class="frame6__cell">
+                <div class="frame6__well">
+                  <p class="frame6__ph">左上<br /><small>&lt;img&gt;</small></p>
+                </div>
+                <div class="frame6__ticks" aria-hidden="true">
+                  <span>16A</span><span class="tri">▶</span><span>17</span>
+                </div>
+              </div>
+              <div class="frame6__cell">
+                <div class="frame6__well">
+                  <p class="frame6__ph">右上<br /><small>&lt;img&gt;</small></p>
+                </div>
+                <div class="frame6__ticks" aria-hidden="true">
+                  <span>17A</span><span class="tri">▶</span><span>18</span>
+                </div>
+              </div>
+              <div class="frame6__cell">
+                <div class="frame6__well">
+                  <p class="frame6__ph">左中<br /><small>&lt;img&gt;</small></p>
+                </div>
+                <div class="frame6__ticks" aria-hidden="true">
+                  <span>19A</span><span class="tri">▶</span><span>20</span>
+                </div>
+              </div>
+              <div class="frame6__cell">
+                <div class="frame6__well">
+                  <p class="frame6__ph">右中<br /><small>&lt;img&gt;</small></p>
+                </div>
+                <div class="frame6__ticks" aria-hidden="true">
+                  <span>20A</span><span class="tri">▶</span><span>21</span>
+                </div>
+              </div>
+              <div class="frame6__cell">
+                <div class="frame6__well">
+                  <p class="frame6__ph">左下<br /><small>&lt;img&gt;</small></p>
+                </div>
+                <div class="frame6__ticks" aria-hidden="true">
+                  <span>22A</span><span class="tri">▶</span><span>23</span>
+                </div>
+              </div>
+              <div class="frame6__cell">
+                <div class="frame6__well">
+                  <p class="frame6__ph">右下<br /><small>&lt;img&gt;</small></p>
+                </div>
+                <div class="frame6__ticks" aria-hidden="true">
+                  <span>23A</span><span class="tri">▶</span><span>24</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="frame6__edge frame6__edge--bottom">
+              <span class="frame6__brand">KODAK TMY 5053</span>
+              <span class="frame6__brand">KODAK TMY 5053</span>
+              <span class="frame6__code">5053</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>

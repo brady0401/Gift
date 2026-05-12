@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>相框1 預覽 — demo</title>
+    <link rel="stylesheet" href="frame1.css" />
+    <link rel="stylesheet" href="embed.css" />
+  </head>
+  <body>
+    <script>
+      try {
+        if (/[?&]embed=1(?:&|$)/.test(location.search)) document.documentElement.classList.add("booth-embed");
+      } catch (_) {}
+    </script>
+    <div class="page">
+      <p class="page-hint">相框1 靜態預覽（可直接用檔案總管雙擊開啟本 HTML）</p>
+      <p class="demo-nav">
+        <strong>相框1</strong>（本頁）| <a href="frame2.html">相框2</a> |
+        <a href="frame3.html">相框3</a> | <a href="frame4.html">相框4</a> |
+        <a href="frame5.html">相框5</a> | <a href="frame6.html">相框6</a>
+      </p>
+
+      <article class="film-frame" aria-label="相框1：底片風格方框">
+        <div class="film-frame__outer">
+          <!-- 上黑邊 -->
+          <header class="film-strip film-strip--top">
+            <span class="film-strip__credit">Hecho por @98sFilm via Twitter</span>
+            <div class="film-strip__row film-strip__row--top">
+              <span class="film-strip__label">DESIGNLAB 400</span>
+              <span class="film-strip__mark"><span class="tri">▶</span> 23</span>
+              <span class="film-strip__label">NICKSON STOCK</span>
+            </div>
+          </header>
+
+          <!-- 中央留白：之後可換成 &lt;img&gt; -->
+          <div class="film-frame__photo-well">
+            <div class="film-frame__photo-placeholder" contenteditable="false">
+              <span>相片區</span>
+              <small>可改為 &lt;img src="…"&gt;</small>
+            </div>
+          </div>
+
+          <!-- 下黑邊 -->
+          <footer class="film-strip film-strip--bottom">
+            <div class="film-strip__row film-strip__row--bottom">
+              <span class="film-strip__mark"><span class="tri">▶</span> 23</span>
+              <span class="film-strip__label">NICKSON STOCK</span>
+              <span class="film-strip__label">DESIGNLAB 400</span>
+            </div>
+            <span class="film-strip__corner-tri" aria-hidden="true">▶</span>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>

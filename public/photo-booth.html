@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FOTO AUTOMAT</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        background: #fff;
+        color: #111;
+        font-family: system-ui, "Segoe UI", sans-serif;
+      }
+      /* 與主站 index 同資料夾：回到第三章房間 */
+      .home-link {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        z-index: 20;
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 1.5px solid #333;
+        background: #fff;
+        color: #333;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+      }
+      .home-link:hover {
+        background: #f4f4f4;
+      }
+      .home-link:focus-visible {
+        outline: 2px solid #111;
+        outline-offset: 3px;
+      }
+      .stage {
+        min-height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 56px 16px 32px;
+      }
+      .booth {
+        width: min(92vw, 520px);
+        display: grid;
+        justify-items: center;
+        gap: 10px;
+      }
+      .sign-row {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+      }
+      .sign-cell {
+        width: 2.05rem;
+        height: 1.72rem;
+        display: grid;
+        place-items: center;
+        background: #111;
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.95rem;
+        border-radius: 3px;
+      }
+      .sign-row + .sign-row .sign-cell {
+        width: 1.76rem;
+        height: 1.52rem;
+        font-size: 0.82rem;
+      }
+      .booth-svg {
+        display: block;
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="home-link" href="./index.html#room-home">HOME</a>
+    <main class="stage" aria-label="拍貼機插畫預覽">
+      <div class="booth">
+        <div class="sign" aria-hidden="true">
+          <div class="sign-row">
+            <span class="sign-cell">F</span><span class="sign-cell">O</span><span class="sign-cell">T</span><span
+              class="sign-cell"
+              >O</span
+            >
+          </div>
+          <div class="sign-row">
+            <span class="sign-cell">A</span><span class="sign-cell">U</span><span class="sign-cell">T</span
+            ><span class="sign-cell">O</span><span class="sign-cell">M</span><span class="sign-cell">A</span
+            ><span class="sign-cell">T</span>
+          </div>
+        </div>
+        <svg
+          class="booth-svg"
+          viewBox="0 0 520 340"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <rect x="32" y="12" width="456" height="310" stroke="#111" stroke-width="3" rx="4" />
+          <!-- 左：取景窗、出相片口 -->
+          <rect x="60" y="44" width="140" height="110" stroke="#111" stroke-width="2.5" rx="2" />
+          <rect x="110" y="176" width="40" height="10" rx="2" stroke="#111" stroke-width="2.5" fill="#fff" />
+          <!-- 右間：門洞、深色簾、凳子 -->
+          <path d="M288 62 L472 62 L472 308 L288 308 Z" stroke="#111" stroke-width="2.5" fill="#fff" />
+          <path
+            d="M288 62 Q362 148 362 308"
+            stroke="#111"
+            stroke-width="56"
+            stroke-linecap="round"
+            opacity="0.94"
+          />
+          <ellipse cx="400" cy="252" rx="38" ry="12" stroke="#111" stroke-width="2.5" fill="#fff" />
+          <path d="M368 238 L378 294 L438 294 L428 238" stroke="#111" stroke-width="2.5" fill="#fff" />
+        </svg>
+      </div>
+    </main>
+  </body>
+</html>

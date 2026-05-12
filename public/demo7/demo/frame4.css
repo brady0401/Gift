@@ -1,0 +1,168 @@
+/* 相框4：2×2 四格 + 底欄「Photo studio」（對齊 denophoto/相框4/4photo.jpg 版型） */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #c8c8c8;
+}
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.page-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #333;
+  text-align: center;
+  max-width: 30rem;
+  line-height: 1.45;
+}
+
+.demo-nav {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #444;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.demo-nav a {
+  color: #0b57d0;
+  margin: 0 0.3rem;
+  white-space: nowrap;
+}
+
+/* 直式外框（較大預覽） */
+.frame4 {
+  width: min(92vmin, 620px);
+  aspect-ratio: 736 / 1040;
+  max-height: 96dvh;
+}
+
+.frame4__outer {
+  width: 100%;
+  height: 100%;
+  background: #0a0a0a;
+  color: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(0.4rem, 1.2vmin, 0.6rem);
+  padding-bottom: clamp(0.35rem, 1.05vmin, 0.52rem);
+  gap: clamp(0.35rem, 1vmin, 0.5rem);
+  border-radius: 2px;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.frame4__grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(0.35rem, 1vmin, 0.5rem);
+}
+
+.frame4__cell {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: stretch;
+  gap: clamp(0.14rem, 0.55vmin, 0.28rem);
+  background: #0a0a0a;
+}
+
+.frame4__gutter {
+  font-family: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+  font-size: clamp(0.45rem, 1.4vmin, 0.62rem);
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.08rem 0;
+  color: rgba(250, 250, 250, 0.92);
+  writing-mode: horizontal-tb;
+}
+
+.frame4__gutter--left {
+  min-width: clamp(1rem, 2.65vmin, 1.35rem);
+}
+
+.frame4__gutter--right {
+  min-width: clamp(1.55rem, 4.2vmin, 2.15rem);
+  position: relative;
+}
+
+.frame4__vtext {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: clamp(0.38rem, 1.25vmin, 0.58rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  white-space: nowrap;
+  opacity: 0.95;
+}
+
+.frame4__nums {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(0.38rem, 1.2vmin, 0.54rem);
+  white-space: nowrap;
+  opacity: 0.88;
+}
+
+.frame4__well {
+  background: #fff;
+  border-radius: 1px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.frame4__ph {
+  color: #9a9a9a;
+  font-size: clamp(0.62rem, 1.75vmin, 0.85rem);
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 0.25rem;
+  line-height: 1.3;
+}
+
+.frame4__studio {
+  flex: 0 0 clamp(2.15rem, 7.5vmin, 3.1rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(0.88rem, 2.65vmin, 1.2rem);
+  letter-spacing: 0.06em;
+  color: #fafafa;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: clamp(0.2rem, 0.65vmin, 0.35rem);
+}

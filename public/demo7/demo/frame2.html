@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>相框2 預覽 — demo</title>
+    <link rel="stylesheet" href="frame2.css" />
+    <link rel="stylesheet" href="embed.css" />
+  </head>
+  <body>
+    <script>
+      try {
+        if (/[?&]embed=1(?:&|$)/.test(location.search)) document.documentElement.classList.add("booth-embed");
+      } catch (_) {}
+    </script>
+    <div class="page">
+      <p class="page-hint">相框2：雙格橫向底片（對齊 denophoto／相框2／2photo.jpg）</p>
+      <p class="demo-nav">
+        <a href="index.html">相框1</a> | <strong>相框2</strong> |
+        <a href="frame3.html">相框3</a> | <a href="frame4.html">相框4</a> |
+        <a href="frame5.html">相框5</a> | <a href="frame6.html">相框6</a>
+      </p>
+
+      <article class="frame2" aria-label="相框2：雙格底片">
+        <div class="frame2__outer">
+          <header class="frame2__top">
+            <div class="frame2__topCell"><span class="tri">▶</span> 21</div>
+            <div class="frame2__topCell frame2__topCell--right">
+              UNFOLD 2010TX <span class="tri">▶</span> 20
+            </div>
+          </header>
+
+          <div class="frame2__wells">
+            <div class="frame2__well">
+              <div class="frame2__ph">相片區 1<br /><small>可放 &lt;img&gt;</small></div>
+            </div>
+            <div class="frame2__divider" aria-hidden="true"></div>
+            <div class="frame2__well">
+              <div class="frame2__ph">相片區 2<br /><small>可放 &lt;img&gt;</small></div>
+            </div>
+          </div>
+
+          <footer class="frame2__btm">
+            <div><span class="tri">▶</span> 12 UNFOLD 2010TX</div>
+            <div><span class="tri">▶</span> 11</div>
+          </footer>
+
+          <div class="frame2__sprocket" aria-hidden="true"></div>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>
